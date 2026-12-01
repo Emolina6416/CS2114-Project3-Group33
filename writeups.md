@@ -37,3 +37,32 @@ Because the view is so thin, routing every message through `controller -> displa
 - **Project 2:** I used it to brainstorm and draft pieces of our work, and I started rewriting its output to fit our design.
 - **Project 3:** I wrote `ConsoleView` without GenAI. In the spec, GenAI drafted a general list for "Where Validation Lives" and example bad inputs for the test plan. I revised them against our scope and expanded them into the full normal and bad-input list. The revision mattered: the list says an empty or "non-string" name is caught by `getValidString`, but that method only rejects empty input, so a name like `3.5` is accepted.
 - **Shift:** I went from asking GenAI for answers to asking it for first drafts and then checking each item against what the code actually does.
+
+
+# Individual Write-Up: Andrew Shamloo (Model)
+
+**Group 33 | CS 2114 Project 3 | Course Waitlist and Registration**
+
+## What changed from the spec, and why?
+
+We removed parameters from addCredits() and removeCredits() because every course is worth three credits. We added enrollment checks by student ID to prevent duplicates, along with helper methods and a separate Main class to reduce repetition and organize the code. We also improved login handling after testing showed that different studetns could incorrectly reuse the same ID. 
+
+## What does "separation of concerns" mean to me now?
+
+Separation of concerns now means giving each part of the program a distinct responsibility, rather than just placing classes into model, view, and controller groups. I kept the enrollment rules, credit tracking, and queu operations separate from user input and printing. This let me test the model on its owna dn change its logic without changing the view. 
+
+## Where did keeping the model and view apart pay off?
+
+It paid off when we tested enrollment, credits, and queue operations without running the console interface. It also let us add and support the admin portal without changing ConsoleView, since the controller passed the results to the view. This let us work on our separate parts with fewer integration problems. 
+
+## What did adding force add reveal about the design, and what would I draw differently?
+
+Adding force add revealed that our model/view separation worked, but our validation was not consistent. The model's force add method can override the controller's enforcement. I would redesign this so the model owns the enrollment rules and shared limits, while the controller handles requests and the view shows the results. 
+
+## Where did MVC feel like overhead, and how did I handle it?
+
+It felt like overhead when simple actions like adding a course required calls across the controller, model, and view. I handled this by keeping my model methods focsued on updating data and returning results, leaving input and messages for other areas of the program. 
+
+## How did my approach to GenAI shift across the three projects?
+
+I shifted from using GenAI mainly for brainstomring and drafting to using it more for debugging, revising, and testing. In project 3, I used it to help draft the model and tests, then checked its suggestions against our specification and actual behavior. 
