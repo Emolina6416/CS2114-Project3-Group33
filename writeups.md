@@ -66,3 +66,31 @@ It felt like overhead when simple actions like adding a course required calls ac
 ## How did my approach to GenAI shift across the three projects?
 
 I shifted from using GenAI mainly for brainstomring and drafting to using it more for debugging, revising, and testing. In project 3, I used it to help draft the model and tests, then checked its suggestions against our specification and actual behavior. 
+
+# Individual Write-Up: Emerson Molina (Controller)
+
+**Group 33 | CS 2114 Project 3 | Course Waitlist and Registration**
+
+## What changed from the spec, and why?
+
+One of the biggest changes from the spec was helper methods. Methods that would make it easier and cleaner to run the program such as List<Course> getEnrolledCourses which helped with getting the courses of the students in multiple methods. In the controller the menu was cleaned up and authentication checks for students were added in order to help with making sure students didnt use repeat IDs. Parameters were also removed from addCredits() and removeCredits() since all classes are worth 3 credits there was no need to specify the credit amount being decreased. 
+
+## What does "separation of concerns" mean to me now?
+
+Seperation of concerns means having a system with multiple parts that each have their own concern/purpose. We had multiple pieces come together the Model, View, and Controller. Each had their seperate concern but worked towards building an overall product. 
+
+## Where did keeping the model and view apart pay off?
+
+It helped with working towards the end result without having to depend on each others work. The model didnt need the view to do anything it simply needed to form the behind the scenes while the View worked on the front end. These seperations allowed for work to occur at the same time wihtout needing to verify things with the other. 
+
+## What did adding force add reveal about the design, and what would I draw differently?
+
+The force add revealed that our predictions prior with Model and Controller changes was right but it also revealed that the Controller might have had too much in it. I think something that could have been done differently was offloading some of the work/strings that the Controller was outputting on to the View. 
+
+## Where did MVC feel like overhead, and how did I handle it?
+
+It felt like overhead when adding trivial methods would require a connection between the controller and model then relaying that back to the view. I think its just a design im not comfortable with and I believe that the Controller I created went beyond what it should have done in terms of the View side of things. I handled it by making careful considerations in adding different methods sometimes it would end up adding things to the model but overall sticking with what we talked about in the spec helped. 
+
+## How did my approach to GenAI shift across the three projects?
+
+I think I was a little more scared to use GenAI at the beginning in that it would affect my thinking but over the semester learning how to use GenAI more effectively helped in making sure that my work was efficient and clean. By the end GenAI was used to revise and ask for feedback and implementations were double checked by me and pushed through with my understanding. 
